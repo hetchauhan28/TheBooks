@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+        .navbar {
+            background: #2c3e50;
+            color: white;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #3498db;
+        }
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+        }
+        .icon-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            position: relative;
+        }
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .breadcrumb {
+            padding: 20px 50px;
+            background: white;
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        .breadcrumb a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .product-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        .product-images {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+        }
+        .main-image {
+            width: 100%;
+            height: 500px;
+            background: #ffffff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            overflow: hidden;
+            padding: 15px;
+        }
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+        }
+        .thumbnail-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .thumbnail {
+            height: 120px;
+            background: #ffffff;
+            border-radius: 5px;
+            cursor: pointer;
+            border: 2px solid #e0e0e0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+            transition: border-color 0.3s;
+        }
+        .thumbnail:hover {
+            border-color: #3498db;
+        }
+        .thumbnail.active {
+            border-color: #3498db;
+            border-width: 3px;
+        }
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+        }
+        .product-details {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+        }
+        .product-title {
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .stars {
+            color: #f39c12;
+            font-size: 18px;
+        }
+        .reviews {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        .product-price {
+            font-size: 36px;
+            color: #27ae60;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .product-description {
+            color: #7f8c8d;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        .options {
+            margin-bottom: 30px;
+        }
+        .option-group {
+            margin-bottom: 20px;
+        }
+        .option-label {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .qty-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background 0.3s;
+        }
+        .qty-btn:hover {
+            background: #f0f0f0;
+        }
+        .qty-display {
+            font-size: 18px;
+            font-weight: bold;
+            min-width: 30px;
+            text-align: center;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+        .btn-secondary {
+            background: #2ecc71;
+            color: white;
+        }
+        .btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">The Books</div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Products</a>
+            <a href="#">Categories</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="nav-icons">
+            <button class="icon-btn">🔍</button>
+            <button class="icon-btn">👤</button>
+            <button class="icon-btn">
+                🛒
+                <span class="badge">3</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="breadcrumb">
+        <a href="#">Home</a> / <a href="#">Fiction</a> / Divergent
+    </div>
+
+    <div class="product-container">
+        <div class="product-images">
+            <div class="main-image">
+                <img src="divergent.jpg" alt="Divergent Book Cover">
+            </div>
+            <div class="thumbnail-grid">
+                <div class="thumbnail active">
+                    <img src="divergent.jpg" alt="Divergent Front Cover">
+                </div>
+                <div class="thumbnail">
+                    <img src="backd.jpg" alt="Divergent Back Cover">
+                </div>
+                <div class="thumbnail">
+                    <img src="holdingd.jpg" alt="Divergent Holding">
+                </div>
+            </div>
+        </div>
+
+        <div class="product-details">
+            <h1 class="product-title">Divergent</h1>
+            <div class="product-rating">
+                <span class="stars">★★★★★</span>
+                <span class="reviews">(128 reviews)</span>
+            </div>
+            <div class="product-price">₹999</div>
+            <p class="product-description">
+                Divergent is a dystopian young adult novel by Veronica Roth
+                set in a future Chicago divided into five factions based on personality traits: 
+                Abnegation, Dauntless, Amity, Candor, and Erudite
+            </p>
+
+            <div class="quantity-selector">
+                <label class="option-label">Quantity:</label>
+                <button class="qty-btn">-</button>
+                <span class="qty-display">1</span>
+                <button class="qty-btn">+</button>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary">Add to Cart</button>
+                <button class="btn btn-secondary">Buy Now</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

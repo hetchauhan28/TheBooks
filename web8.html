@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+        .navbar {
+            background: #2c3e50;
+            color: white;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+        }
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+        }
+        .icon-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            position: relative;
+        }
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 50px;
+        }
+        .page-title {
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+        .cart-items {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+        }
+        .cart-item {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        .item-image {
+            width: 100px;
+            height: 100px;
+            background: #ecf0f1;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #95a5a6;
+            font-size: 12px;
+            overflow: hidden;
+        }
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .item-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .item-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        .item-specs {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .qty-display {
+            min-width: 40px;
+            text-align: center;
+        }
+        .item-actions {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .item-price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #27ae60;
+        }
+        .remove-btn {
+            color: #e74c3c;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .remove-btn:hover {
+            text-decoration: underline;
+        }
+        .cart-summary {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        .summary-title {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            color: #7f8c8d;
+        }
+        .summary-row.total {
+            border-top: 2px solid #ecf0f1;
+            margin-top: 15px;
+            padding-top: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .checkout-btn:hover {
+            background: #2980b9;
+        }
+        .continue-shopping {
+            width: 100%;
+            padding: 15px;
+            background: white;
+            color: #3498db;
+            border: 2px solid #3498db;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .continue-shopping:hover {
+            background: #ecf7ff;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">SHOP</div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Products</a>
+            <a href="#">Categories</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="nav-icons">
+            <button class="icon-btn">🔍</button>
+            <button class="icon-btn">👤</button>
+            <button class="icon-btn">
+                🛒
+                <span class="badge">3</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">Shopping Cart</h1>
+        
+        <div class="cart-layout">
+            <div class="cart-items">
+                <div class="cart-item">
+                    <div class="item-image">
+                        <img src="divergent.jpg" alt="Divergent">
+                    </div>
+                    <div class="item-details">
+                        <div>
+                            <div class="item-name">Divergent</div>
+                        </div>
+                        <div class="quantity-control">
+                            <button class="qty-btn">-</button>
+                            <span class="qty-display">1</span>
+                            <button class="qty-btn">+</button>
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <div class="item-price">₹999</div>
+                        <button class="remove-btn">Remove</button>
+                    </div>
+                </div>
+
+                <div class="cart-item">
+                    <div class="item-image">
+                        <img src="alittlelife.jpg" alt="A little life">
+                    </div>
+                    <div class="item-details">
+                        <div>
+                            <div class="item-name">A little life</div>
+                        </div>
+                        <div class="quantity-control">
+                            <button class="qty-btn">-</button>
+                            <span class="qty-display">1</span>
+                            <button class="qty-btn">+</button>
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <div class="item-price">₹1999</div>
+                        <button class="remove-btn">Remove</button>
+                    </div>
+                </div>
+
+                <div class="cart-item">
+                    <div class="item-image">
+                        <img src="twisted.jpg" alt="Twisted lies">
+                    </div>
+                    <div class="item-details">
+                        <div>
+                            <div class="item-name">Twisted lies</div>
+                        </div>
+                        <div class="quantity-control">
+                            <button class="qty-btn">-</button>
+                            <span class="qty-display">2</span>
+                            <button class="qty-btn">+</button>
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <div class="item-price">₹2499</div>
+                        <button class="remove-btn">Remove</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cart-summary">
+                <h2 class="summary-title">Order Summary</h2>
+                <div class="summary-row">
+                    <span>Subtotal (3 items)</span>
+                    <span>₹5497</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span>₹250</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax</span>
+                    <span>₹1342</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span>₹7089</span>
+                </div>
+                <button class="checkout-btn">Proceed to Checkout</button>
+                <button class="continue-shopping">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
